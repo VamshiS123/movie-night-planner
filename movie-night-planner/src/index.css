@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 240 45% 9%;
+    --background-end: 270 50% 12%;
+    --foreground: 0 0% 96%;
+
+    --card: 240 40% 14%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 240 40% 14%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 270 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 30% 20%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 240 20% 25%;
+    --muted-foreground: 240 10% 65%;
+
+    --accent: 280 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 25%;
+    --input: 240 20% 25%;
+    --ring: 270 60% 65%;
+
+    --radius: 1rem;
+
+    /* Card background */
+    --card-dark: 240 40% 12%;
+    
+    /* Mood accent colors (for borders & glows) */
+    --mood-cry: 217 91% 60%;
+    --mood-inspire: 45 93% 47%;
+    --mood-escape: 256 92% 76%;
+    --mood-laugh: 48 96% 53%;
+    --mood-scare: 0 84% 60%;
+    --mood-think: 173 80% 40%;
+
+    /* Animation properties */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--background-end)) 100%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mood-card {
+    @apply relative rounded-lg p-6 cursor-pointer;
+    @apply transition-all duration-300 ease-out;
+    width: 180px;
+    height: 180px;
+    background: hsl(var(--card-dark));
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 4px 6px -1px rgba(0, 0, 0, 0.3),
+      0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+
+  .mood-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .mood-card:active {
+    transform: translateY(-4px);
+  }
+
+  .mood-card-cry {
+    border-left: 3px solid hsl(var(--mood-cry));
+  }
+
+  .mood-card-cry:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-cry) / 0.3);
+    border-left-color: hsl(var(--mood-cry) / 0.9);
+  }
+
+  .mood-card-inspire {
+    border-left: 3px solid hsl(var(--mood-inspire));
+  }
+
+  .mood-card-inspire:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-inspire) / 0.3);
+    border-left-color: hsl(var(--mood-inspire) / 0.9);
+  }
+
+  .mood-card-escape {
+    border-left: 3px solid hsl(var(--mood-escape));
+  }
+
+  .mood-card-escape:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-escape) / 0.3);
+    border-left-color: hsl(var(--mood-escape) / 0.9);
+  }
+
+  .mood-card-laugh {
+    border-left: 3px solid hsl(var(--mood-laugh));
+  }
+
+  .mood-card-laugh:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-laugh) / 0.3);
+    border-left-color: hsl(var(--mood-laugh) / 0.9);
+  }
+
+  .mood-card-scare {
+    border-left: 3px solid hsl(var(--mood-scare));
+  }
+
+  .mood-card-scare:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-scare) / 0.3);
+    border-left-color: hsl(var(--mood-scare) / 0.9);
+  }
+
+  .mood-card-think {
+    border-left: 3px solid hsl(var(--mood-think));
+  }
+
+  .mood-card-think:hover {
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 8px 16px -4px rgba(0, 0, 0, 0.4),
+      0 0 32px -8px hsl(var(--mood-think) / 0.3);
+    border-left-color: hsl(var(--mood-think) / 0.9);
+  }
+}
