@@ -11,7 +11,7 @@ export interface UserPreferences {
     name: string;
     genres: string[];
   }>;
-  dealbreakers?: string;
+  dealbreakers?: string[];
 }
 
 export interface EnhancedMovieRecommendation {
@@ -334,8 +334,8 @@ class EnhancedRecommendationService {
   }
 
   // Apply dealbreaker filters
-  filterByDealbreakers(movies: TMDBMovie[], dealbreakers: string): TMDBMovie[] {
-    if (!dealbreakers) return movies;
+  filterByDealbreakers(movies: TMDBMovie[], dealbreakers: string[]): TMDBMovie[] {
+    if (!dealbreakers || dealbreakers.length === 0) return movies;
 
     const avoidGenres = this.extractAvoidGenres(dealbreakers);
     if (avoidGenres.length === 0) return movies;
@@ -352,7 +352,7 @@ class EnhancedRecommendationService {
   }
 
   // Extract genres to avoid from dealbreakers text
-  private extractAvoidGenres(dealbreakers: string): string[] {
+  private extractAvoidGenres(dealbreakers: string[]): string[] {
     const avoidKeywords = [
       'horror', 'scary', 'gore', 'blood', 'violence',
       'sad', 'depressing', 'tragic', 'drama',
@@ -364,7 +364,9 @@ class EnhancedRecommendationService {
       'foreign', 'subtitles'
     ];
 
-    const text = dealbreakers.toLowerCase();
+    if (!dealbreakers || dealbreakers.length === 0) return [];
+    
+    const text = dealbreakers.join(' ').toLowerCase();
     return avoidKeywords.filter(keyword => text.includes(keyword));
   }
 
