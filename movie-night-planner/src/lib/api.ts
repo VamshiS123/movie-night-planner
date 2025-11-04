@@ -76,11 +76,18 @@ class ApiService {
       name: string;
       genres: string[];
     }>;
-    dealbreakers?: string;
+    dealbreakers?: string | string[];
   }): Promise<any> {
+    // Convert dealbreakers string to array if needed
+    const processedFilters = {
+      ...filters,
+      dealbreakers: Array.isArray(filters.dealbreakers) 
+        ? filters.dealbreakers 
+        : (filters.dealbreakers ? filters.dealbreakers.split(',').filter(d => d.trim()) : [])
+    };
     return this.request('/api/recommendations', {
       method: 'POST',
-      body: JSON.stringify(filters),
+      body: JSON.stringify(processedFilters),
     });
   }
 
@@ -109,11 +116,18 @@ class ApiService {
     services?: string[];
     groupSize?: number;
     people?: Array<{ id: number; name: string; genres: string[] }>;
-    dealbreakers?: string;
+    dealbreakers?: string | string[];
   }): Promise<any> {
+    // Convert dealbreakers string to array if needed
+    const processedFilters = {
+      ...filters,
+      dealbreakers: Array.isArray(filters.dealbreakers) 
+        ? filters.dealbreakers 
+        : (filters.dealbreakers ? filters.dealbreakers.split(',').filter(d => d.trim()) : [])
+    };
     return this.request('/api/surprise', {
       method: 'POST',
-      body: JSON.stringify(filters),
+      body: JSON.stringify(processedFilters),
     });
   }
 
