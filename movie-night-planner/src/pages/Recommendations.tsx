@@ -50,13 +50,14 @@ const Recommendations = () => {
         setError(null);
         
         // Get filter data from URL params
+        const dealbreakersParam = searchParams.get("dealbreakers") || "";
         const baseFilters = {
           viewingMode: mode as 'solo' | 'group',
           runtime: searchParams.get("runtime") || "any",
           services: searchParams.get("services")?.split(',') || [],
           groupSize: parseInt(searchParams.get("groupSize") || "1"),
           people: searchParams.get("people") ? JSON.parse(searchParams.get("people")!) : [],
-          dealbreakers: searchParams.get("dealbreakers") || ""
+          dealbreakers: dealbreakersParam ? dealbreakersParam.split(',').filter(d => d.trim()) : []
         };
 
         // Use surprise API if surprise parameter is present
@@ -131,6 +132,7 @@ const Recommendations = () => {
   const handleTryAnother = async () => {
     try {
       setIsLoading(true);
+      const dealbreakersParam = searchParams.get("dealbreakers") || "";
       const filters = {
         mood,
         viewingMode: mode as 'solo' | 'group',
@@ -138,7 +140,7 @@ const Recommendations = () => {
         services: searchParams.get("services")?.split(',') || [],
         groupSize: parseInt(searchParams.get("groupSize") || "1"),
         people: searchParams.get("people") ? JSON.parse(searchParams.get("people")!) : [],
-        dealbreakers: searchParams.get("dealbreakers") || ""
+        dealbreakers: dealbreakersParam ? dealbreakersParam.split(',').filter(d => d.trim()) : []
       };
 
       const response = await apiService.getRecommendations(filters);
